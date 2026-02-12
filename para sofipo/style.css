@@ -1,0 +1,204 @@
+/* ========================
+   BASE
+======================== */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+}
+
+body {
+  background: url("img/fondo.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 0;
+}
+
+.main {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+
+/* ========================
+   BOTÓN
+======================== */
+
+#startBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+#startBtn img {
+  width: 160px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+@keyframes temblar {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-3px); }
+  100% { transform: translateX(0); }
+}
+
+#startBtn.temblar {
+  animation: temblar .3s;
+}
+
+
+/* ========================
+   MENSAJE
+======================== */
+
+.mensaje-bombon {
+  margin-top: 15px;
+  font-size: 20px;
+  color: #FFD84D;
+  font-weight: bold;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.mensaje-bombon.mostrar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ========================
+   TEXTO
+======================== */
+
+#textContainer {
+  display: none;
+  max-width: 850px;
+  padding: 40px;
+  line-height: 1.9;
+  font-size: 1.3rem;
+  text-shadow: 0 0 12px rgba(0,0,0,.9);
+  overflow-y: auto;
+  max-height: 100vh;
+  scrollbar-width: none;
+  text-align: center;
+}
+
+#textContainer::-webkit-scrollbar {
+  width: 0;
+}
+
+#teAmo {
+  display: none;
+  margin: 70px 0;
+  font-size: 2.8rem;
+  font-weight: bold;
+  text-align: center;
+  color: #FFD84D;
+  text-shadow: 0 0 25px rgba(255,216,77,0.9);
+  animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+  60% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+
+#counter {
+  margin-top: 40px;
+  font-size: 1.1rem;
+  opacity: .95;
+}
+
+
+/* ========================
+   IMÁGENES HOVER
+======================== */
+
+.imagen-hover {
+  position: fixed;
+  width: 220px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.5s ease;
+  cursor: pointer;
+  z-index: 9999;
+  filter: drop-shadow(0 0 18px rgba(255,216,77,0.8));
+}
+
+.derecha {
+  top: 40%;
+  right: 4.6%;
+}
+
+.izquierda {
+  top: 20%;
+  left: 4.6%;
+}
+
+@keyframes brillo {
+  0% { filter: drop-shadow(0 0 15px rgba(255,216,77,0.6)); }
+  50% { filter: drop-shadow(0 0 25px rgba(255,216,77,1)); }
+  100% { filter: drop-shadow(0 0 15px rgba(255,216,77,0.6)); }
+}
+
+.imagen-hover.visible {
+  opacity: 1;
+  animation: brillo 2.5s infinite;
+}
+
+.imagen-hover:hover {
+  transform: scale(2);
+}
+
+
+/* ========================
+   FLOTANTES
+======================== */
+
+.floating-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.floating-img {
+  position: absolute;
+  bottom: -120px;
+  opacity: .85;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: .9; }
+  to { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
